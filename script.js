@@ -25,6 +25,8 @@ function saveTasks(tasks){
 function createTaskElement(task){
   const li = document.createElement('li')
   li.className = 'task-item'
+  li.draggable = true
+  li.dataset.id = task.id
 
   const left = document.createElement('div')
   left.className = 'task-left'
@@ -70,6 +72,31 @@ function createTaskElement(task){
 
   del.addEventListener('click', ()=>{
     deleteTask(task.id)
+  })
+
+  li.addEventListener('dragstart', e=>{
+    e.dataTransfer.setData('text/plain', task.id)
+    li.classList.add('dragging')
+  })
+
+  li.addEventListener('dragend', ()=>{
+    li.classList.remove('dragging')
+  })
+
+  li.addEventListener('dragover', e=>{
+    e.preventDefault()
+    li.classList.add('drag-over')
+  })
+
+  li.addEventListener('dragleave', ()=>{
+    li.classList.remove('drag-over')
+  })
+
+  li.addEventListener('drop', e=>{
+    e.preventDefault()
+    li.classList.remove('drag-over')
+    const draggedId = Number(e.dataTransfer.getData('text/plain'))
+    reorderTask(draggedId, task.id)
   })
 
   return li
@@ -166,6 +193,17 @@ function saveTaskText(id, text){
   const idx = tasks.findIndex(t=>t.id===id)
   if(idx===-1) return
   tasks[idx].text = text.trim()
+  saveTasks(tasks)
+  renderTasks()
+}
+
+function reorderTask(draggedId, targetId){
+  const tasks = loadTasks()
+  const draggedIndex = tasks.findIndex(t=>t.id===draggedId)
+  const targetIndex = tasks.findIndex(t=>t.id===targetId)
+  if(draggedIndex === -1 || targetIndex === -1 || draggedIndex === targetIndex) return
+  const [dragged] = tasks.splice(draggedIndex, 1)
+  tasks.splice(targetIndex, 0, dragged)
   saveTasks(tasks)
   renderTasks()
 }

@@ -42,6 +42,8 @@ h1{margin:0 0 16px 0;font-size:24px}
 .task-text{font-size:16px}
 .task-text.completed{text-decoration:line-through;color:var(--muted)}
 .task-actions{display:flex;gap:8px}
+.task-item.dragging{opacity:.45}
+.task-item.drag-over{border-color:#c7d2fe;box-shadow:0 0 0 1px #c7d2fe}
 .edit-btn, .delete-btn{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:6px 10px;border-radius:6px;cursor:pointer}
 .edit-btn{background:#f0f9ff;border-color:#bae6fd;color:#0369a1}
 .delete-btn{background:#fee2e2;border-color:#fecaca;color:#b91c1c}
