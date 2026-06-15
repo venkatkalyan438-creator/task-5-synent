@@ -5,6 +5,8 @@ const taskInput = document.getElementById('task-input')
 const taskList = document.getElementById('task-list')
 const taskCount = document.getElementById('task-count')
 const clearCompletedBtn = document.getElementById('clear-completed')
+const filterButtons = Array.from(document.querySelectorAll('.filter-btn'))
+let activeFilter = 'all'
 
 function loadTasks(){
   try{
@@ -75,8 +77,26 @@ function createTaskElement(task){
 
 function renderTasks(){
   const tasks = loadTasks()
+  let visibleTasks = tasks
+  if(activeFilter === 'active'){
+    visibleTasks = tasks.filter(t=>!t.completed)
+  } else if(activeFilter === 'completed'){
+    visibleTasks = tasks.filter(t=>t.completed)
+  }
   taskList.innerHTML = ''
-  if(tasks.length === 0){
+  if(visibleTasks.length === 0){
+    const empty = document.createElement('p')
+    empty.style.color = '#6b7280'
+    empty.textContent = activeFilter === 'completed'
+      ? 'No completed tasks yet.'
+      : activeFilter === 'active'
+      ? 'No active tasks yet.'
+      : 'No tasks yet — add one above.'
+    taskList.appendChild(empty)
+    updateTaskCount(tasks)
+    clearCompletedBtn.disabled = !tasks.some(t=>t.completed)
+    return
+  }
     const empty = document.createElement('p')
     empty.style.color = '#6b7280'
     empty.textContent = 'No tasks yet — add one above.'
@@ -84,12 +104,20 @@ function renderTasks(){
     return
   }
 
-  tasks.forEach(t=>{
+  visibleTasks.forEach(t=>{
     const el = createTaskElement(t)
     taskList.appendChild(el)
   })
   updateTaskCount(tasks)
   clearCompletedBtn.disabled = !tasks.some(t=>t.completed)
+}
+
+function setFilter(filter){
+  activeFilter = filter
+  filterButtons.forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.filter === filter)
+  })
+  renderTasks()
 }
 
 function updateTaskCount(tasks){
@@ -201,6 +229,12 @@ taskInput.addEventListener('keydown', e=>{
 
 clearCompletedBtn.addEventListener('click', ()=>{
   clearCompletedTasks()
+})
+
+filterButtons.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    setFilter(btn.dataset.filter)
+  })
 })
 
 // Initial render
