@@ -3,6 +3,8 @@ const TASKS_KEY = 'tasks_v1'
 const taskForm = document.getElementById('task-form')
 const taskInput = document.getElementById('task-input')
 const taskList = document.getElementById('task-list')
+const taskCount = document.getElementById('task-count')
+const clearCompletedBtn = document.getElementById('clear-completed')
 
 function loadTasks(){
   try{
@@ -76,6 +78,19 @@ function renderTasks(){
     const el = createTaskElement(t)
     taskList.appendChild(el)
   })
+  updateTaskCount(tasks)
+  clearCompletedBtn.disabled = !tasks.some(t=>t.completed)
+}
+
+function updateTaskCount(tasks){
+  const count = tasks.length
+  taskCount.textContent = `${count} task${count === 1 ? '' : 's'}`
+}
+
+function clearCompletedTasks(){
+  const tasks = loadTasks().filter(t=>!t.completed)
+  saveTasks(tasks)
+  renderTasks()
 }
 
 function addTask(text){
@@ -109,6 +124,10 @@ taskForm.addEventListener('submit', e=>{
   addTask(taskInput.value)
   taskInput.value = ''
   taskInput.focus()
+})
+
+clearCompletedBtn.addEventListener('click', ()=>{
+  clearCompletedTasks()
 })
 
 // Allow Enter key on input when not using the form

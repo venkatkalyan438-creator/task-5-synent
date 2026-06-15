@@ -29,6 +29,9 @@ h1{margin:0 0 16px 0;font-size:24px}
 #task-input{flex:1;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:16px}
 #add-btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
 #add-btn:active{transform:translateY(1px)}
+.task-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--muted);font-size:14px}
+#clear-completed{background:#eef2ff;border:1px solid #c7d2fe;color:#4338ca;padding:8px 12px;border-radius:8px;cursor:pointer}
+#clear-completed:disabled{opacity:.5;cursor:not-allowed}
 .task-list{list-style:none;padding:0;margin:0}
 .task-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;border:1px solid #f0f2f5;margin-bottom:8px}
 .task-left{display:flex;align-items:center;gap:12px}
