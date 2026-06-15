@@ -1,0 +1,39 @@
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --accent:#4f46e5;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#111827;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.app{
+  width:100%;
+  max-width:600px;
+  margin:40px;
+  background:var(--card);
+  padding:28px;
+  border-radius:10px;
+  box-shadow:0 8px 30px rgba(17,24,39,0.08);
+}
+h1{margin:0 0 16px 0;font-size:24px}
+.task-form{display:flex;gap:8px;margin-bottom:16px}
+#task-input{flex:1;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:16px}
+#add-btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+#add-btn:active{transform:translateY(1px)}
+.task-list{list-style:none;padding:0;margin:0}
+.task-item{display:flex;align-items:center;justify-content:space-between;padding:10px;border-radius:8px;border:1px solid #f0f2f5;margin-bottom:8px}
+.task-left{display:flex;align-items:center;gap:12px}
+.task-text{font-size:16px}
+.task-text.completed{text-decoration:line-through;color:var(--muted)}
+.task-actions{display:flex;gap:8px}
+.delete-btn{background:#fee2e2;border:1px solid #fecaca;color:#b91c1c;padding:6px 8px;border-radius:6px;cursor:pointer}
+@media (max-width:480px){.app{margin:20px;padding:18px}}

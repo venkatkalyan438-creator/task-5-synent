@@ -1,0 +1,124 @@
+const TASKS_KEY = 'tasks_v1'
+
+const taskForm = document.getElementById('task-form')
+const taskInput = document.getElementById('task-input')
+const taskList = document.getElementById('task-list')
+
+function loadTasks(){
+  try{
+    const raw = localStorage.getItem(TASKS_KEY)
+    return raw ? JSON.parse(raw) : []
+  }catch(e){
+    console.error('Failed to parse tasks', e)
+    return []
+  }
+}
+
+function saveTasks(tasks){
+  localStorage.setItem(TASKS_KEY, JSON.stringify(tasks))
+}
+
+function createTaskElement(task){
+  const li = document.createElement('li')
+  li.className = 'task-item'
+
+  const left = document.createElement('div')
+  left.className = 'task-left'
+
+  const checkbox = document.createElement('input')
+  checkbox.type = 'checkbox'
+  checkbox.checked = !!task.completed
+  checkbox.setAttribute('aria-label', 'Mark task completed')
+
+  const span = document.createElement('span')
+  span.className = 'task-text'
+  if(task.completed) span.classList.add('completed')
+  span.textContent = task.text
+
+  left.appendChild(checkbox)
+  left.appendChild(span)
+
+  const actions = document.createElement('div')
+  actions.className = 'task-actions'
+
+  const del = document.createElement('button')
+  del.className = 'delete-btn'
+  del.textContent = 'Delete'
+
+  actions.appendChild(del)
+
+  li.appendChild(left)
+  li.appendChild(actions)
+
+  checkbox.addEventListener('change', ()=>{
+    toggleTask(task.id)
+  })
+
+  del.addEventListener('click', ()=>{
+    deleteTask(task.id)
+  })
+
+  return li
+}
+
+function renderTasks(){
+  const tasks = loadTasks()
+  taskList.innerHTML = ''
+  if(tasks.length === 0){
+    const empty = document.createElement('p')
+    empty.style.color = '#6b7280'
+    empty.textContent = 'No tasks yet — add one above.'
+    taskList.appendChild(empty)
+    return
+  }
+
+  tasks.forEach(t=>{
+    const el = createTaskElement(t)
+    taskList.appendChild(el)
+  })
+}
+
+function addTask(text){
+  const trimmed = text.trim()
+  if(!trimmed) return
+  const tasks = loadTasks()
+  const task = {id: Date.now(), text: trimmed, completed:false}
+  tasks.unshift(task)
+  saveTasks(tasks)
+  renderTasks()
+}
+
+function deleteTask(id){
+  let tasks = loadTasks()
+  tasks = tasks.filter(t=>t.id !== id)
+  saveTasks(tasks)
+  renderTasks()
+}
+
+function toggleTask(id){
+  const tasks = loadTasks()
+  const idx = tasks.findIndex(t=>t.id===id)
+  if(idx===-1) return
+  tasks[idx].completed = !tasks[idx].completed
+  saveTasks(tasks)
+  renderTasks()
+}
+
+taskForm.addEventListener('submit', e=>{
+  e.preventDefault()
+  addTask(taskInput.value)
+  taskInput.value = ''
+  taskInput.focus()
+})
+
+// Allow Enter key on input when not using the form
+taskInput.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    e.preventDefault()
+    addTask(taskInput.value)
+    taskInput.value = ''
+  }
+})
+
+// Initial render
+renderTasks()
