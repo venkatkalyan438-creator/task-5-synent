@@ -26,7 +26,8 @@ body{
 }
 h1{margin:0 0 16px 0;font-size:24px}
 .task-form{display:flex;gap:8px;margin-bottom:16px}
-#task-input{flex:1;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:16px}
+#task-input{flex:1;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px;font-size:16px;transition:border-color .2s ease, box-shadow .2s ease}
+#task-input.input-error{border-color:#fca5a5;box-shadow:0 0 0 3px rgba(248,113,113,0.12)}
 #add-btn{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;font-weight:600;cursor:pointer}
 #add-btn:active{transform:translateY(1px)}
 .task-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--muted);font-size:14px}

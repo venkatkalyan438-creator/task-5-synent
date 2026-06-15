@@ -95,7 +95,11 @@ function clearCompletedTasks(){
 
 function addTask(text){
   const trimmed = text.trim()
-  if(!trimmed) return
+  if(!trimmed){
+    taskInput.classList.add('input-error')
+    return
+  }
+  taskInput.classList.remove('input-error')
   const tasks = loadTasks()
   const task = {id: Date.now(), text: trimmed, completed:false}
   tasks.unshift(task)
@@ -122,8 +126,24 @@ function toggleTask(id){
 taskForm.addEventListener('submit', e=>{
   e.preventDefault()
   addTask(taskInput.value)
-  taskInput.value = ''
+  if(taskInput.value.trim()){
+    taskInput.value = ''
+  }
   taskInput.focus()
+})
+
+taskInput.addEventListener('input', ()=>{
+  taskInput.classList.toggle('input-error', !taskInput.value.trim())
+})
+
+taskInput.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    e.preventDefault()
+    addTask(taskInput.value)
+    if(taskInput.value.trim()){
+      taskInput.value = ''
+    }
+  }
 })
 
 clearCompletedBtn.addEventListener('click', ()=>{
