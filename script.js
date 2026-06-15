@@ -43,17 +43,27 @@ function createTaskElement(task){
   const actions = document.createElement('div')
   actions.className = 'task-actions'
 
+  const edit = document.createElement('button')
+  edit.type = 'button'
+  edit.className = 'edit-btn'
+  edit.textContent = 'Edit'
+
   const del = document.createElement('button')
+  del.type = 'button'
   del.className = 'delete-btn'
   del.textContent = 'Delete'
 
+  actions.appendChild(edit)
   actions.appendChild(del)
 
   li.appendChild(left)
   li.appendChild(actions)
-
   checkbox.addEventListener('change', ()=>{
     toggleTask(task.id)
+  })
+
+  edit.addEventListener('click', ()=>{
+    startTaskEdit(task, span)
   })
 
   del.addEventListener('click', ()=>{
@@ -123,6 +133,49 @@ function toggleTask(id){
   renderTasks()
 }
 
+function saveTaskText(id, text){
+  const tasks = loadTasks()
+  const idx = tasks.findIndex(t=>t.id===id)
+  if(idx===-1) return
+  tasks[idx].text = text.trim()
+  saveTasks(tasks)
+  renderTasks()
+}
+
+function startTaskEdit(task, textElement){
+  const input = document.createElement('input')
+  input.type = 'text'
+  input.className = 'task-edit-input'
+  input.value = task.text
+  input.setAttribute('aria-label', 'Edit task')
+
+  textElement.replaceWith(input)
+  input.focus()
+  input.setSelectionRange(task.text.length, task.text.length)
+
+  const finishEdit = () => {
+    const trimmed = input.value.trim()
+    if(trimmed){
+      saveTaskText(task.id, trimmed)
+    } else {
+      input.classList.add('input-error')
+    }
+  }
+
+  input.addEventListener('keydown', e=>{
+    if(e.key === 'Enter'){
+      finishEdit()
+    }
+    if(e.key === 'Escape'){
+      renderTasks()
+    }
+  })
+
+  input.addEventListener('blur', ()=>{
+    finishEdit()
+  })
+}
+
 taskForm.addEventListener('submit', e=>{
   e.preventDefault()
   addTask(taskInput.value)
@@ -148,15 +201,6 @@ taskInput.addEventListener('keydown', e=>{
 
 clearCompletedBtn.addEventListener('click', ()=>{
   clearCompletedTasks()
-})
-
-// Allow Enter key on input when not using the form
-taskInput.addEventListener('keydown', e=>{
-  if(e.key === 'Enter'){
-    e.preventDefault()
-    addTask(taskInput.value)
-    taskInput.value = ''
-  }
 })
 
 // Initial render
